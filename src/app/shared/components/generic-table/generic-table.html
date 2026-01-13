@@ -1,0 +1,46 @@
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                @for(col of columns(); track col.key) {
+                    <th>{{col.label}}</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @for(row of data(); track row) {
+                <tr>
+                    @for(col of columns(); track col.key) {
+                        <td>
+                            @switch (col.type) {
+                                @case ('currency') {
+                                    {{ getCellValue(row, col.key) | currency: 'INR' }}
+                                }
+                                @case ('date') {
+                                    {{ getCellValue(row, col.key) | date: 'dd-MMM-yyyy' }}
+                                }
+                                @default {
+                                    {{ getCellValue(row, col.key)}}
+                                }
+                            }
+                        </td>
+                    }
+                    @if(actionTemplate()) {
+                        <td>
+                            <ng-container
+                            *ngTemplateOutlet="actionTemplate()!; context: { $implicit: row}">
+
+                            </ng-container>
+                        </td>
+                    }
+                </tr>
+            } @empty {
+                <tr>
+                    <td [attr.colspan]="columns().length" class="empty-cell" >
+                        No records found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

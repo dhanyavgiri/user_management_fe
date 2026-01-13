@@ -1,0 +1,83 @@
+:host {
+  --primary-gold: #b2945e;
+  --jewelry-maroon: #800000;
+  --bg-soft: #fcfaf7;
+  --border-color: #e0d8cf;
+  
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.table-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  background: white;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    thead {
+      background: var(--bg-soft);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+
+      th {
+        padding: 16px;
+        color: var(--jewelry-maroon);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid var(--primary-gold);
+      }
+    }
+
+    tbody {
+      tr {
+        transition: background 0.2s ease;
+        border-bottom: 1px solid var(--border-color);
+
+        &:hover {
+          background-color: rgba(178, 148, 94, 0.05); // Light gold tint
+        }
+
+        td {
+          padding: 14px 16px;
+          color: #444;
+          font-size: 0.95rem;
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+}
+
+.empty-cell {
+  text-align: center;
+  padding: 40px !important;
+  color: #888;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  thead { display: none; } // Hide headers on mobile
+  tr { margin-bottom: 1rem; border: 1px solid #ddd; }
+  td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+    &:before {
+      content: attr(data-label); // Requires adding data-label to your HTML
+      position: absolute; left: 16px; font-weight: bold;
+    }
+  }
+}
